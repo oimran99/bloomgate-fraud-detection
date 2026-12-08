@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<configuration>
+  <!-- single-node pseudo-distributed HDFS; raise replication on a real cluster -->
+  <property><name>dfs.replication</name><value>1</value></property>
+  <property><name>dfs.namenode.name.dir</name><value>file://${env.FRAUD_RUNTIME}/.tools/hdfs/namenode</value></property>
+  <property><name>dfs.datanode.data.dir</name><value>file://${env.FRAUD_RUNTIME}/.tools/hdfs/datanode</value></property>
+  <property><name>dfs.blocksize</name><value>67108864</value></property>
+  <property><name>dfs.permissions.enabled</name><value>false</value></property>
+</configuration>

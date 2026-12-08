@@ -1,0 +1,25 @@
+# Runtime (created by scripts/setup_env.sh)
+.venv/
+.tools/
+__pycache__/
+*.pyc
+spark-warehouse/
+checkpoints/
+metastore_db/
+derby.log
+
+# Dataset (download from Kaggle, see README)
+data/
+
+# Generated locally: logs, write-ups, run outputs (rebuilt by scripts/run_all.sh)
+logs/
+docs/
+results/*
+!results/RESULTS.md
+
+# Editor / OS
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+.DS_Store

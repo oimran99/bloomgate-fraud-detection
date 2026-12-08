@@ -1,0 +1,5 @@
+# Scripts run inside Linux/WSL: never let Windows checkouts turn them into CRLF.
+*.sh   text eol=lf
+*.py   text eol=lf
+*.xml  text eol=lf
+*.txt  text eol=lf
