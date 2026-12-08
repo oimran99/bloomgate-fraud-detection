@@ -1,4 +1,7 @@
-# Scalable Healthcare Fraud Detection — Spark + Hadoop
+# BloomGate Fraud Detection
+
+Healthcare provider fraud detection on Spark and Hadoop. A counting Bloom filter gates a live claims stream, cutting
+calls to a graph-enriched (PageRank link analysis) ensemble model by 33–49 % while changing about 1 % of decisions.
 
 Reproduction of two baselines and two novel big-data extensions on the Kaggle
 *Healthcare Provider Fraud Detection* dataset (558,211 claims, 5,410 providers, 9.35 % fraud). The unlabelled
