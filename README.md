@@ -18,8 +18,8 @@ All tests use providers the model never saw in training.
 
 | | Baseline | This project |
 |---|---|---|
-| Is this claim fraudulent? (F1) | 0.60 (Prova, rerun) | **0.89** |
-| Honest claims wrongly flagged | 64 % | **6 %** |
+| Is this claim fraudulent? (F1) | 0.60 (Prova, rerun on unseen providers) | **0.89** |
+| Honest claims wrongly flagged | 64 % (Prova, rerun on unseen providers) | **6 %** |
 | Is this provider fraudulent? (CPI) | 0.644 (paper), 0.696 (our rerun) | **0.711** |
 | Trained before 1 July 2009, tested after (F1) | – | **0.88** |
 | Claims that reach the model in the live stream | 100 % | **51–67 %** |
@@ -27,7 +27,8 @@ All tests use providers the model never saw in training.
 * **Provider context is what makes claim-level detection work.** A claim alone says little (labels are per
   provider); adding its provider's profile lifts F1 from 0.60 to 0.87, and the network features to 0.89.
 * **Network features cut false alarms about threefold** (18 % to 6 % of honest claims flagged).
-* **Prova's reported 0.97 AUC comes from the model recognising provider IDs.** On unseen providers it drops to 0.57.
+* **Prova's reported 0.97 AUC comes from the model recognising providers it has already seen** (its random split
+  puts the same providers in training and test). On unseen providers it drops to 0.57 and flags most honest claims.
 * **The Bloom filter meets its goal.** ID-keyed filters take 33–49 % of claims off the model; behaviour-keyed
   ("essence") filters take 38–43 % at counter threshold c = 100, also for providers they have never seen. Both
   change about 1 % of decisions or fewer. A lower c skips more claims but changes more decisions.
