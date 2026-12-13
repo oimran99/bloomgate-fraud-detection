@@ -11,3 +11,7 @@ xgboost>=2.1
 lightgbm>=4.5
 catboost>=1.2.7
 matplotlib>=3.9
+
+# Interactive analytics dashboard
+gradio
+plotly==6.3.0

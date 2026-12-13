@@ -12,6 +12,8 @@ dataset (558,211 Medicare claims, 5,410 providers). Two published methods are re
 2. **Bloom filter gate.** In a Spark Structured Streaming pipeline, a counting Bloom filter decides familiar claims
    on its own; only the rest reach the model, and the model's decisions keep the filter up to date.
 
+The project also includes an interactive analytics dashboard for exploring the experimental results.
+
 ## Key findings
 
 All tests use providers the model never saw in training.
@@ -69,6 +71,27 @@ Stages, in order: `etl`, `baseline1`, `baseline2`, `graph_features`, `novelty1`,
 * A real cluster: `export SPARK_MASTER=spark://host:7077` (or `yarn`) and `SPARK_DRIVER_MEMORY`.
 * Native Windows is not supported; use WSL2.
 
+## Interactive healthcare fraud analytics dashboard
+
+The Gradio dashboard reads structured experimental tables directly from `results/RESULTS.md`
+and provides interactive Plotly visualizations for:
+
+* Machine learning model performance comparison.
+* SHAP feature importance (explainable AI).
+* Graph feature ablation analysis.
+* Bloom filter efficiency and system performance.
+
+To run only the dashboard, install its dependencies in a Python environment:
+
+```bash
+pip install "pandas>=2.2,<3" gradio plotly==6.3.0
+python src/fraud/app.py
+```
+
+Run these commands from the repository root. Open the URL printed by Gradio. The dashboard
+uses existing experimental results; it does not require downloading the dataset, starting HDFS
+or retraining the models. Static visualizations are available in `results/charts_png/`.
+
 ## Project layout
 
 ```
@@ -84,6 +107,11 @@ src/fraud/
   novelty2_stream.py  streaming pipeline with ID-keyed filters
   novelty2_essence.py behaviour-keyed (essence) legit and fraud filters
   report.py           builds results/RESULTS.md
+  analytics.py        extracts experimental tables into Pandas DataFrames
+  app.py              interactive fraud analytics dashboard
+results/
+  RESULTS.md          experimental results
+  charts_png/         static experimental visualizations
 ```
 
 ## License
